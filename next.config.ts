@@ -89,6 +89,7 @@ const nextConfig: NextConfig = {
             value: "Content-Type, Authorization, Cookie",
           },
           { key: "Access-Control-Allow-Credentials", value: "true" },
+          { key: "Cache-Control", value: "private, no-store, max-age=0, must-revalidate" },
         ],
       },
       // Security headers
@@ -143,31 +144,22 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // Кешування для важких сторінок
+      // Never allow shared caches to retain authenticated pages or account data.
       {
-        source: "/notes/filter/:slug*",
+        source: "/notes/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=300, must-revalidate",
+            value: "private, no-store, max-age=0, must-revalidate",
           },
         ],
       },
       {
-        source: "/notes/:id",
+        source: "/profile/:path*",
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=600, must-revalidate",
-          },
-        ],
-      },
-      {
-        source: "/profile",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=1800, must-revalidate",
+            value: "private, no-store, max-age=0, must-revalidate",
           },
         ],
       },
@@ -176,7 +168,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=3600, must-revalidate",
+            value: "private, no-store, max-age=0, must-revalidate",
           },
         ],
       },

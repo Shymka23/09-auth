@@ -1,0 +1,30 @@
+name: Security CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NEXT_PUBLIC_NOTEHUB_TOKEN: ""
+      NEXT_PUBLIC_API_URL: "http://127.0.0.1:65534"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.23.4"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --fund=false
+      - name: Build and verify types
+        run: npm run build
+      - name: Lint
+        run: npm run lint
+      - name: Loopback security smoke
+        run: node scripts/security-smoke.mjs
